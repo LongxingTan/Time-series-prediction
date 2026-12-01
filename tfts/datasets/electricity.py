@@ -18,7 +18,7 @@ def load_electricity() -> pd.DataFrame:
 
     # Industrial datasets are often large; use specific separators
     df = pd.read_csv(csv_path, sep=";", decimal=",", index_col=0, parse_dates=True)
-    df = df.resample("1H").mean().replace(0.0, np.nan)
+    df = df.resample("1h").mean().replace(0.0, np.nan)
 
     # Melt to long format (productive for TimeSeriesSequence)
     df = df.reset_index().melt(id_vars="index", var_name="id", value_name="power_usage")
